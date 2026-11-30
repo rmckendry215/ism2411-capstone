@@ -137,3 +137,7 @@ plt.close()
 
 # Charts should be in the charts folder when I run the python file at this point. 
 
+# --- 8. Save the clean data ---
+
+df.to_csv("data/clean_data.csv", index=False)
+print("\nCapstone complete. Clean data saved to data/clean_data.csv")
