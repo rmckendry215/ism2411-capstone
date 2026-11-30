@@ -4,9 +4,9 @@ Author: Randall McKendry
 Date: November 30, 2026
 
 Business Questions:
-1.
-2.
-3.
+1. Which months have the highest sales revenue, and by how much?
+2. How does average order size differ between Corporate and Consumer customers?
+3. How does revenue change from quarter to quarter?
 
 AI Disclosure: I used Codex for help with Python syntax.
 """
@@ -63,3 +63,37 @@ df = df.drop_duplicates()
 print("Clean shape:", df.shape)
 print(df.isnull().sum())
 print(df["product_category"].value_counts())
+
+# --- 3. The derived columns ---
+
+df["revenue"] = df["unit_price"] * df["quantity_sold"]
+df["month"] = df["order_date"].dt.month
+df["quarter"] = df["order_date"].dt.quarter
+
+# --- 4. Summary and Description ---
+
+print("\nDescriptive stats (clean):")
+print(df.describe())
+
+print("\nRevenue by region:")
+print(df.groupby("region")["revenue"].sum().sort_values(ascending=False))
+
+# --- 5. Business Question #1 ---
+
+# Which months have the highest sales revenue, and by how much?
+
+monthly = df.groupby("month")["revenue"].sum().reset_index()
+
+print(monthly)
+print("Monthly average:", monthly["revenue"].mean())
+
+plt.plot(monthly["month"], monthly["revenue"], marker="o")
+plt.title("Monthly Sales Revenue")
+plt.xlabel("Month")
+plt.ylabel("Total Revenue ($)")
+plt.xticks(range(1, 13))
+plt.tight_layout()
+plt.savefig("charts/q1_monthly_revenue.png", dpi=150, bbox_inches="tight")
+plt.show()
+plt.close()
+
