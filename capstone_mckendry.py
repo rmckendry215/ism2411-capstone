@@ -27,6 +27,13 @@ df.info()
 print(df.isnull().sum())
 print(df.describe())
 
+# Data quality issues:
+# There are 17 missing dates, 134 missing regions, and 107 missing quantities.
+# Unit prices are stored as text instead of numbers.
+# Some product categories are spelled incorrectly.
+# Some quantities are unrealistic, such as 9999.
+# Some dates have different formats, and there are duplicate rows and negative prices.
+
 # --- 2. Cleaning everything up ---
 
 # Fix the column names so they are easier to use.
@@ -56,6 +63,9 @@ df["product_category"] = df["product_category"].replace({"Electronix": "Electron
 
 # Label the missing customer parts as unknown.
 df["customer_segment"] = df["customer_segment"].fillna("Unknown")
+
+# Label missing regions as unknown.
+df["region"] = df["region"].fillna("Unknown")
 
 # Removed the duplicates so the same sale is not counted twice.
 df = df.drop_duplicates()
@@ -97,6 +107,7 @@ plt.savefig("charts/q1_monthly_revenue.png", dpi=150, bbox_inches="tight")
 plt.show()
 plt.close()
 
+# December had the highest revenue at $216,243.15, which was about 28% higher than the monthly average.
 
 # --- 6. Business Question #2 ---
 
@@ -117,6 +128,8 @@ plt.savefig("charts/q2_average_order.png", dpi=150, bbox_inches="tight")
 plt.show()
 plt.close()
 
+# Corporate customers had a higher average order value of $648.67 compared to Consumer customers at $317.53.
+
 # --- 7. Business Question #3 ---
 
 # How does revenue change from quarter to quarter?
@@ -134,6 +147,8 @@ plt.tight_layout()
 plt.savefig("charts/q3_quarterly_revenue.png", dpi=150, bbox_inches="tight")
 plt.show()
 plt.close()
+
+# The biggest change in revenue was between quarters 3 and 4, when revenue increased by $127,081.21.
 
 # Charts should be in the charts folder when I run the python file at this point. 
 
