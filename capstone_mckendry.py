@@ -97,3 +97,43 @@ plt.savefig("charts/q1_monthly_revenue.png", dpi=150, bbox_inches="tight")
 plt.show()
 plt.close()
 
+
+# --- 6. Business Question #2 ---
+
+# How does average order size differ between Corporate and Consumer customers?
+
+customers = df[(df["customer_segment"] == "Corporate") | (df["customer_segment"] == "Consumer")]
+
+average_order = customers.groupby("customer_segment")["revenue"].mean().reset_index()
+
+print(average_order)
+
+plt.bar(average_order["customer_segment"], average_order["revenue"])
+plt.title("Average Order Value by Customer Segment")
+plt.xlabel("Customer Segment")
+plt.ylabel("Average Order Value ($)")
+plt.tight_layout()
+plt.savefig("charts/q2_average_order.png", dpi=150, bbox_inches="tight")
+plt.show()
+plt.close()
+
+# --- 7. Business Question #3 ---
+
+# How does revenue change from quarter to quarter?
+
+quarterly = df.groupby("quarter")["revenue"].sum().reset_index()
+
+print(quarterly)
+
+plt.bar(quarterly["quarter"], quarterly["revenue"])
+plt.title("Quarterly Sales Revenue")
+plt.xlabel("Quarter")
+plt.ylabel("Total Revenue ($)")
+plt.xticks([1, 2, 3, 4])
+plt.tight_layout()
+plt.savefig("charts/q3_quarterly_revenue.png", dpi=150, bbox_inches="tight")
+plt.show()
+plt.close()
+
+# Charts should be in the charts folder when I run the python file at this point. 
+
