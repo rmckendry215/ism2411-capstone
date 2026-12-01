@@ -8,7 +8,7 @@ Business Questions:
 2. How does average order size differ between Corporate and Consumer customers?
 3. How does revenue change from quarter to quarter?
 
-AI Disclosure: I used Codex for help with Python syntax.
+AI Disclosure: I used Codex for help with Python syntax and debugging. 
 """
 
 import pandas as pd
@@ -28,7 +28,7 @@ print(df.isnull().sum())
 print(df.describe())
 
 # Data quality issues:
-# There are 17 missing dates, 134 missing regions, and 107 missing quantities.
+# There are 16 missing dates, 134 missing regions, and 107 missing quantities.
 # Unit prices are stored as text instead of numbers.
 # Some product categories are spelled incorrectly.
 # Some quantities are unrealistic, such as 9999.
@@ -128,7 +128,7 @@ plt.savefig("charts/q2_average_order.png", dpi=150, bbox_inches="tight")
 plt.show()
 plt.close()
 
-# Corporate customers had a higher average order value of $648.67 compared to Consumer customers at $317.53.
+# The Corporate Customers had a higher average order value of $648.67 compared to Consumer customers at $317.53.
 
 # --- 7. Business Question #3 ---
 
@@ -150,7 +150,7 @@ plt.close()
 
 # The biggest change in revenue was between quarters 3 and 4, when revenue increased by $127,081.21.
 
-# Charts should be in the charts folder when I run the python file at this point. 
+# The Charts should be in the "charts" folder when I run the python file at this point. 
 
 # --- 8. Save the clean data ---
 
