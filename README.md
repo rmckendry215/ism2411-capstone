@@ -1,11 +1,11 @@
 
-Video Presentation: [Watch my capstone presentation](https://youtu.be/j0u7kl5lxVQ)
+Video Presentation: [Capstone Presentation Video](https://youtu.be/j0u7kl5lxVQ)
 
 # ISM2411 Capstone — Retail Store Sales Analysis
 
 Author: Randall McKendry
 
-Date: November 30, 2026
+Date: December 2, 2026
 
 ## How to Run
 
