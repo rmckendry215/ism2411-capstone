@@ -1,5 +1,5 @@
 
-Video Presentation: [Link coming soon]
+Video Presentation: [Watch my capstone presentation](https://youtu.be/j0u7kl5lxVQ)
 
 # ISM2411 Capstone — Retail Store Sales Analysis
 
